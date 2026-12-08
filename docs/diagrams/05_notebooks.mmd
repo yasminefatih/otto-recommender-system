@@ -1,0 +1,25 @@
+flowchart LR
+    DS[("Datasets Parquet<br/>R. Osmulski")]
+    N1["01 · EDA"]
+    N2["02 · Baseline<br/>fonction evaluate"]
+    N3["03 · Co-visitation"]
+    N6["06 · Word2Vec"]
+    N4["04 · Ranker v1"]
+    N5["05 · Ranker v2+v3"]
+    N7["07 · Ranker v4<br/>solution finale"]
+    SUB[["submission.csv<br/>Private 0,59212"]]
+
+    DS --> N1 --> N2
+    DS --> N3 & N6
+    N3 -->|"covis_*.parquet"| N4 --> N5 --> N7
+    N6 -->|"w2v_*.npy"| N7
+    N7 --> SUB
+
+    classDef data fill:#F1F5F9,stroke:#64748B,color:#0F1E33
+    classDef pre fill:#E6F4EF,stroke:#0F766E,color:#0F3D36
+    classDef stage fill:#E8EEF8,stroke:#1E3A5F,color:#0F1E33
+    classDef key fill:#1E3A5F,stroke:#1E3A5F,color:#FFFFFF
+    class DS data
+    class N3,N6 pre
+    class N1,N2,N4,N5 stage
+    class N7,SUB key

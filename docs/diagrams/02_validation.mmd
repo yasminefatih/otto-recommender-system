@@ -1,0 +1,15 @@
+flowchart LR
+    W1["<b>Semaines 1 à 3</b><br/>sessions complètes"] --> PC["<b>Co-visitation<br/>+ Word2Vec</b><br/>version validation"]
+    W4["<b>Semaine 4</b><br/>sessions tronquées<br/>+ suite connue (labels)"] --> SP{"Tirage<br/>aléatoire<br/>des sessions"}
+    PC --> SP
+    SP -->|"1 000 000 sessions"| TRN["<b>Entraînement</b><br/>des rankers<br/>labels 0 / 1"]
+    SP -->|"200 000 sessions"| EVA["<b>Évaluation</b><br/>sessions jamais vues<br/>Recall@20"]
+
+    classDef data fill:#F1F5F9,stroke:#64748B,color:#0F1E33
+    classDef pre fill:#E6F4EF,stroke:#0F766E,color:#0F3D36
+    classDef stage fill:#E8EEF8,stroke:#1E3A5F,color:#0F1E33
+    classDef key fill:#1E3A5F,stroke:#1E3A5F,color:#FFFFFF
+    class W1,W4 data
+    class PC pre
+    class SP,TRN stage
+    class EVA key

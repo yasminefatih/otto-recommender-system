@@ -1,0 +1,21 @@
+flowchart TB
+    C["<b>Candidats + 51 features</b><br/>1 ligne par (session, produit)"]
+    C --> LB["<b>Labels</b><br/>1 si le produit apparaît dans la suite de la session"]
+    LB --> NS["<b>Échantillonnage</b><br/>sessions avec ≥ 1 positif · 10 % des négatifs"]
+    NS --> G["<b>Groupement par session</b><br/>paramètre group"]
+
+    G --> M1["<b>Ranker clics</b><br/>LightGBM + XGBoost"]
+    G --> M2["<b>Ranker paniers</b><br/>LightGBM + XGBoost"]
+    G --> M3["<b>Ranker commandes</b><br/>LightGBM + XGBoost"]
+
+    M1 --> Z["<b>Ensemble</b><br/>w · LightGBM + (1 − w) · XGBoost<br/>scores standardisés, w choisi par objectif"]
+    M2 --> Z
+    M3 --> Z
+    Z --> T["<b>Tri par score</b><br/>top 20 produits par session et par objectif"]
+
+    classDef stage fill:#E8EEF8,stroke:#1E3A5F,color:#0F1E33
+    classDef model fill:#1E3A5F,stroke:#1E3A5F,color:#FFFFFF
+    classDef out fill:#FFFFFF,stroke:#1E3A5F,color:#0F1E33
+    class C,LB,NS,G stage
+    class M1,M2,M3 model
+    class Z,T out

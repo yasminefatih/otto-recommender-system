@@ -1,0 +1,52 @@
+flowchart TB
+    subgraph D["① Données OTTO"]
+        direction LR
+        TR[("Sessions d'entraînement<br/>12,9 M sessions · 216 M événements")]
+        TE[("Sessions de test tronquées<br/>1,67 M sessions")]
+    end
+
+    subgraph P["② Pré-calculs hors ligne · une seule fois"]
+        direction LR
+        CV["<b>Co-visitation</b><br/>clicks · carts-orders · buy2buy<br/>top 40 voisins"]
+        W2V["<b>Word2Vec (CBOW)</b><br/>1 vecteur de 32 dim.<br/>par produit"]
+        ST["<b>Statistiques produits</b><br/>popularité · conversion<br/>tendance 7 jours"]
+    end
+
+    subgraph S["③ Pipeline à deux étages · par session"]
+        direction LR
+        CG["<b>Génération de candidats</b><br/>historique ∪ voisins<br/>1,86 M → ~100–250"]
+        FE["<b>Ingénierie des features</b><br/>51 features par<br/>(session, produit)"]
+        LGB["<b>LightGBM</b><br/>LambdaRank"]
+        XGB["<b>XGBoost</b><br/>rank:pairwise"]
+        ENS(("Ensemble<br/>pondéré"))
+        CG --> FE
+        FE --> LGB
+        FE --> XGB
+        LGB --> ENS
+        XGB --> ENS
+    end
+
+    subgraph O["④ Sorties évaluées par Recall@20"]
+        direction LR
+        OC["Top 20 clics<br/>poids 0,10"]
+        OK["Top 20 paniers<br/>poids 0,30"]
+        OO["<b>Top 20 commandes</b><br/>poids 0,60"]
+    end
+
+    TR ~~~ TE
+    CV ~~~ W2V ~~~ ST
+    OC ~~~ OK ~~~ OO
+    D ==> P
+    P ==> S
+    S ==> O
+
+    classDef data fill:#F1F5F9,stroke:#64748B,color:#0F1E33
+    classDef pre fill:#E6F4EF,stroke:#0F766E,color:#0F3D36
+    classDef stage fill:#E8EEF8,stroke:#1E3A5F,color:#0F1E33
+    classDef model fill:#1E3A5F,stroke:#1E3A5F,color:#FFFFFF
+    classDef out fill:#FFFFFF,stroke:#1E3A5F,color:#0F1E33
+    class TR,TE data
+    class CV,W2V,ST pre
+    class CG,FE stage
+    class LGB,XGB,ENS,OO model
+    class OC,OK out

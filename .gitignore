@@ -1,0 +1,25 @@
+# Données et sorties volumineuses (régénérées par les notebooks)
+*.parquet
+*.csv
+*.zip
+*.npy
+*.pkl
+*.jsonl
+*.txt
+!requirements.txt
+data/
+input/
+working/
+models/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Système
+.DS_Store
+Thumbs.db

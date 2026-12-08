@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1E3A5F"/></marker>
+    <marker id="gb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1600" height="96" fill="#1E3A5F"/>
+  <text x="48" y="50" font-size="30" font-weight="700" fill="#FFFFFF">Multi-objective session-based recommendation with two-stage learning to rank</text>
+  <text x="48" y="80" font-size="17" fill="#CBD5E1">OTTO Kaggle competition · 12.9 M sessions · 1.86 M products · Recall@20 = 0.1·clicks + 0.3·carts + 0.6·orders</text>
+
+  <!-- Column headers -->
+  <g font-size="15" font-weight="700" fill="#2563EB" letter-spacing="1.5">
+    <text x="48" y="140">1 · INPUT</text>
+    <text x="378" y="140">2 · CANDIDATE GENERATION</text>
+    <text x="808" y="140">3 · RANKING</text>
+    <text x="1178" y="140">4 · OUTPUT &amp; RESULTS</text>
+  </g>
+
+  <!-- ===== Column 1: input session ===== -->
+  <rect x="48" y="158" width="290" height="420" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="193" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A5F">Truncated user session</text>
+  <!-- event chips -->
+  <g font-size="14">
+    <rect x="78" y="222" width="230" height="44" rx="10" fill="#FFFFFF" stroke="#94A3B8"/>
+    <circle cx="102" cy="244" r="8" fill="#94A3B8"/><text x="120" y="249" fill="#334155">click · aid 1517085</text>
+    <rect x="78" y="278" width="230" height="44" rx="10" fill="#FFFFFF" stroke="#94A3B8"/>
+    <circle cx="102" cy="300" r="8" fill="#94A3B8"/><text x="120" y="305" fill="#334155">click · aid 1563459</text>
+    <rect x="78" y="334" width="230" height="44" rx="10" fill="#FFFFFF" stroke="#2563EB"/>
+    <circle cx="102" cy="356" r="8" fill="#2563EB"/><text x="120" y="361" fill="#1E3A8A" font-weight="700">cart · aid 1309446</text>
+    <rect x="78" y="390" width="230" height="44" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="5 4"/>
+    <text x="193" y="417" text-anchor="middle" fill="#94A3B8" font-weight="700">? what comes next</text>
+  </g>
+  <line x1="66" y1="230" x2="66" y2="430" stroke="#CBD5E1" stroke-width="2" marker-end="url(#g)"/>
+  <text x="193" y="476" text-anchor="middle" font-size="14" fill="#475569">median length: 2 events</text>
+  <text x="193" y="500" text-anchor="middle" font-size="14" fill="#475569">59.6 % of orders already seen</text>
+  <text x="193" y="524" text-anchor="middle" font-size="14" fill="#475569">~68 % of clicks are new items</text>
+
+  <line x1="338" y1="368" x2="372" y2="368" stroke="#1E3A5F" stroke-width="2" marker-end="url(#g)"/>
+
+  <!-- ===== Column 2: candidate generation ===== -->
+  <rect x="378" y="158" width="400" height="420" rx="16" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="578" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#065F46">Item co-visitation graph</text>
+  <!-- mini graph -->
+  <g stroke="#10B981" stroke-width="2">
+    <line x1="578" y1="290" x2="480" y2="240"/><line x1="578" y1="290" x2="690" y2="236"/>
+    <line x1="578" y1="290" x2="470" y2="340"/><line x1="578" y1="290" x2="700" y2="340"/>
+    <line x1="578" y1="290" x2="580" y2="375"/><line x1="690" y1="236" x2="700" y2="340" stroke-opacity="0.4"/>
+  </g>
+  <circle cx="578" cy="290" r="20" fill="#2563EB"/>
+  <g fill="#FFFFFF" stroke="#10B981" stroke-width="2">
+    <circle cx="480" cy="240" r="13"/><circle cx="690" cy="236" r="13"/><circle cx="470" cy="340" r="13"/>
+    <circle cx="700" cy="340" r="13"/><circle cx="580" cy="375" r="13"/>
+  </g>
+  <text x="578" y="420" text-anchor="middle" font-size="13.5" fill="#047857">session item → top-40 co-visited neighbours</text>
+  <g font-size="14" fill="#065F46">
+    <rect x="404" y="440" width="348" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+    <text x="420" y="462">clicks matrix · 24 h, time-weighted</text>
+    <rect x="404" y="480" width="348" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+    <text x="420" y="502">carts-orders matrix · type-weighted</text>
+    <rect x="404" y="520" width="348" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+    <text x="420" y="542">buy2buy matrix · 14 days</text>
+  </g>
+
+  <line x1="778" y1="368" x2="802" y2="368" stroke="#1E3A5F" stroke-width="2" marker-end="url(#g)"/>
+
+  <!-- ===== Column 3: ranking ===== -->
+  <rect x="808" y="158" width="340" height="420" rx="16" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="978" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">Learning to rank</text>
+  <rect x="836" y="216" width="284" height="92" rx="10" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="978" y="244" text-anchor="middle" font-size="15" font-weight="700" fill="#1E3A8A">51 features / candidate</text>
+  <text x="978" y="268" text-anchor="middle" font-size="13.5" fill="#1E40AF">recency · co-visitation weights</text>
+  <text x="978" y="290" text-anchor="middle" font-size="13.5" fill="#1E40AF">popularity · Word2Vec similarity</text>
+  <line x1="978" y1="308" x2="978" y2="334" stroke="#2563EB" stroke-width="2" marker-end="url(#gb)"/>
+  <rect x="836" y="340" width="284" height="72" rx="10" fill="#2563EB"/>
+  <text x="978" y="370" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">LightGBM LambdaRank</text>
+  <text x="978" y="394" text-anchor="middle" font-size="13.5" fill="#DBEAFE">+ XGBoost pairwise ensemble</text>
+  <line x1="978" y1="412" x2="978" y2="438" stroke="#2563EB" stroke-width="2" marker-end="url(#gb)"/>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="836" y="444" width="88" height="40" rx="8" fill="#FFFFFF" stroke="#93C5FD"/><text x="880" y="469" fill="#1E3A8A">clicks</text>
+    <rect x="934" y="444" width="88" height="40" rx="8" fill="#FFFFFF" stroke="#93C5FD"/><text x="978" y="469" fill="#1E3A8A">carts</text>
+    <rect x="1032" y="444" width="88" height="40" rx="8" fill="#1E3A5F"/><text x="1076" y="469" fill="#FFFFFF">orders</text>
+  </g>
+  <text x="978" y="516" text-anchor="middle" font-size="13.5" fill="#1E40AF">one ranker per objective</text>
+  <text x="978" y="540" text-anchor="middle" font-size="13.5" fill="#1E40AF">trained on 1 M validation sessions</text>
+
+  <line x1="1148" y1="368" x2="1172" y2="368" stroke="#1E3A5F" stroke-width="2" marker-end="url(#g)"/>
+
+  <!-- ===== Column 4: results chart ===== -->
+  <rect x="1178" y="158" width="374" height="420" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="1365" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A5F">Private leaderboard score</text>
+  <!-- axis: score 0.45 -> 0.62 mapped to y 520 -> 230 ; scale = 290/0.17 -->
+  <line x1="1206" y1="520" x2="1530" y2="520" stroke="#94A3B8"/>
+  <!-- reference line 0.60382: y = 520 - (0.60382-0.45)*1705.9 = 257.6 -->
+  <line x1="1206" y1="258" x2="1530" y2="258" stroke="#64748B" stroke-dasharray="5 4"/>
+  <text x="1530" y="250" text-anchor="end" font-size="12.5" fill="#64748B">3rd place 0.604</text>
+  <!-- bars width 46, gap 16, start 1214 -->
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="1214" y="453" width="46" height="67" fill="#CBD5E1"/><text x="1237" y="445" fill="#334155">0.489</text>
+    <rect x="1276" y="320" width="46" height="200" fill="#CBD5E1"/><text x="1299" y="312" fill="#334155">0.567</text>
+    <rect x="1338" y="297" width="46" height="223" fill="#CBD5E1"/><text x="1361" y="289" fill="#334155">0.581</text>
+    <rect x="1400" y="283" width="46" height="237" fill="#CBD5E1"/><text x="1423" y="275" fill="#334155">0.589</text>
+    <rect x="1462" y="277" width="46" height="243" fill="#2563EB"/><text x="1485" y="300" fill="#FFFFFF" font-weight="700">0.592</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#475569">
+    <text x="1237" y="540">Base</text><text x="1299" y="540">CoVis</text><text x="1361" y="540">LGB v1</text>
+    <text x="1423" y="540">+Cand.</text><text x="1485" y="540" font-weight="700" fill="#1E3A8A">+W2V</text>
+  </g>
+  <text x="1365" y="564" text-anchor="middle" font-size="12.5" fill="#64748B">axis starts at 0.45</text>
+
+  <!-- ===== Bottom: key findings ===== -->
+  <rect x="48" y="610" width="1504" height="250" rx="16" fill="#1E3A5F"/>
+  <text x="80" y="652" font-size="16" font-weight="700" fill="#93C5FD" letter-spacing="1.5">KEY FINDINGS</text>
+
+  <g>
+    <text x="80" y="716" font-size="44" font-weight="700" fill="#FFFFFF">0.592</text>
+    <text x="80" y="748" font-size="15" fill="#CBD5E1">Private score,</text>
+    <text x="80" y="770" font-size="15" fill="#CBD5E1">98 % of the 3rd place</text>
+  </g>
+  <line x1="330" y1="680" x2="330" y2="820" stroke="#334E73"/>
+  <g>
+    <text x="360" y="716" font-size="44" font-weight="700" fill="#FFFFFF">+0.103</text>
+    <text x="360" y="748" font-size="15" fill="#CBD5E1">gain over the history</text>
+    <text x="360" y="770" font-size="15" fill="#CBD5E1">baseline in 5 measured steps</text>
+  </g>
+  <line x1="640" y1="680" x2="640" y2="820" stroke="#334E73"/>
+  <g>
+    <text x="670" y="716" font-size="44" font-weight="700" fill="#FFFFFF">0.608 → 0.644</text>
+    <text x="670" y="748" font-size="15" fill="#CBD5E1">candidate recall ceiling: wider candidates,</text>
+    <text x="670" y="770" font-size="15" fill="#CBD5E1">not a stronger model, drove the progress</text>
+  </g>
+  <line x1="1060" y1="680" x2="1060" y2="820" stroke="#334E73"/>
+  <g>
+    <text x="1090" y="716" font-size="30" font-weight="700" fill="#FFFFFF">Recency dominates</text>
+    <text x="1090" y="748" font-size="15" fill="#CBD5E1">top features in all 3 rankers:</text>
+    <text x="1090" y="770" font-size="15" fill="#CBD5E1">h_pos · h_since · w2v_last</text>
+  </g>
+  <text x="80" y="836" font-size="13" fill="#94A3B8">Local validation reproduces the official split (weeks 1–3 → features, week 4 truncated → labels); local-to-Kaggle gap stable across versions.</text>
+</svg>

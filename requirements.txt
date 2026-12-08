@@ -1,0 +1,6 @@
+polars>=1.0
+numpy>=1.26
+lightgbm>=4.0
+xgboost>=2.0
+gensim>=4.3
+jupyter

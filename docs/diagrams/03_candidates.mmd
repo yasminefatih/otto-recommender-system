@@ -1,0 +1,25 @@
+flowchart LR
+    S(["Session de test"]) --> H["Historique<br/>produits vus"]
+    S --> B["Produits mis au panier<br/>ou commandés"]
+    S --> R["3 derniers<br/>produits vus"]
+
+    H -->|"matrice clicks"| N1["Top 80 voisins"]
+    H -->|"matrice carts-orders"| N2["Top 80 voisins"]
+    B -->|"matrice buy2buy"| N3["Top 40 voisins"]
+    R -->|"clicks + carts-orders"| N4["Top 40 voisins"]
+
+    H --> U{{"Union<br/>sans doublon"}}
+    N1 --> U
+    N2 --> U
+    N3 --> U
+    N4 --> U
+    U --> C[("Produits candidats<br/>Recall MAX = 0,644")]
+
+    classDef data fill:#F1F5F9,stroke:#64748B,color:#0F1E33
+    classDef stage fill:#E8EEF8,stroke:#1E3A5F,color:#0F1E33
+    classDef pre fill:#E6F4EF,stroke:#0F766E,color:#0F3D36
+    classDef key fill:#1E3A5F,stroke:#1E3A5F,color:#FFFFFF
+    class S,H,B,R data
+    class N1,N2,N3,N4 pre
+    class U stage
+    class C key
