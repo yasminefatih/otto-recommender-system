@@ -13,7 +13,6 @@
 
 **Score Private final : 0,59212** · environ 98 % du score de la 3ᵉ place (0,60382)
 
-<img src="docs/figures/graphical_abstract.svg" alt="Graphical abstract de la solution OTTO" width="100%">
 
 </div>
 
